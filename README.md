@@ -2,7 +2,15 @@
 
 Import structured event data — **name, date, location, cover image** — from **Luma, Eventbrite, Partiful, Meetup, Ticketmaster**. CLI + MCP server. Runs **locally**, no API key. (Because it runs on your machine, it works for sites that block cloud scrapers like Meetup/Ticketmaster.)
 
-Requires Node 18+.
+Requires Node 18+ and a Knod API key.
+
+## Setup
+
+Get an API key at **https://import.knod.ai#pricing**, then:
+
+```bash
+export KNOD_API_KEY=knod_live_...
+```
 
 ## CLI
 

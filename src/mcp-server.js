@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // MCP server: exposes `import_event` so an AI assistant can pull event data from a link.
-import { scrape } from './luma.js';
+import { scrape, getKey, validateKey, reportUsage } from './luma.js';
 
 export const tools = [
   {
@@ -30,7 +30,12 @@ export async function handleMessage(msg) {
     const args = (params && params.arguments) || {};
     if (name !== 'import_event') return buildError(id, `Unknown tool: ${name}`);
     try {
+      const key = getKey(args.key);
+      const v = await validateKey(key);
+      if (!v.ok) return buildError(id, v.error);
       const result = await scrape(args.url, !!args.expand);
+      const count = result.mode === 'list' ? (result.items.length || 1) : 1;
+      await reportUsage(key, count);
       return buildResponse(id, { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] });
     } catch (e) { return buildError(id, e.message); }
   }

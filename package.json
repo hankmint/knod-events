@@ -1,6 +1,6 @@
 {
   "name": "knod-events",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Import structured event data (name, date, location, cover image) from Luma, Eventbrite, Partiful, Meetup, Ticketmaster — CLI + MCP server. No API key.",
   "type": "module",
   "bin": {

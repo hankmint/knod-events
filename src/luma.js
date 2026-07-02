@@ -16,6 +16,11 @@ export async function validateKey(key) {
     const r = await fetch(`${GATE}/api/me?key=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(12000) });
     const d = await r.json();
     if (d.error) return { ok: false, error: `${d.error} Manage your key at https://import.knod.ai/dashboard` };
+    if (d.active === false) return { ok: false, error: 'API key is inactive. Check your subscription at https://import.knod.ai/dashboard' };
+    // Free plan (overage 0) is hard-capped: stop before scraping once the monthly allotment is used.
+    if ((d.overage ?? 0) === 0 && (d.monthUsage ?? 0) >= (d.included ?? 100)) {
+      return { ok: false, error: `Free plan limit reached (${d.included ?? 100} imports/mo). Upgrade to Pro at https://import.knod.ai/dashboard` };
+    }
     return { ok: true, plan: d.plan };
   } catch {
     return { ok: false, error: 'Could not reach the license server (import.knod.ai).' };

@@ -12,10 +12,10 @@ function parse(argv) {
   return a;
 }
 
-const HELP = `knod-events — import event data from a link (Luma, Eventbrite, Partiful, Meetup, Ticketmaster)
+const HELP = `event-scraper — import event data from a link (Luma, Eventbrite, Partiful, Meetup, Ticketmaster)
 
 Usage:
-  knod-events <event-or-topic-url> [--expand] [--csv]
+  event-scraper <event-or-topic-url> [--expand] [--csv]
 
   <url>       a single event link, or a Luma topic/city page (lu.ma/sf, lu.ma/crypto)
   --expand    on a topic page, pull every event from its series
@@ -25,9 +25,9 @@ Requires an API key. Set it once:
   export KNOD_API_KEY=knod_live_...    (get one at https://import.knod.ai#pricing)
 
 Examples:
-  knod-events https://luma.com/breakpoint2026
-  knod-events https://lu.ma/sf --csv
-  knod-events https://lu.ma/crypto --expand
+  event-scraper https://luma.com/breakpoint2026
+  event-scraper https://lu.ma/sf --csv
+  event-scraper https://lu.ma/crypto --expand
 
 Runs locally, so it works for sites that block cloud scrapers (Meetup, Ticketmaster).`;
 

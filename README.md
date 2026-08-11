@@ -1,6 +1,8 @@
-# knod-events
+# event-scraper
 
-Import structured event data — **name, date, location, cover image** — from **Luma, Eventbrite, Partiful, Meetup, Ticketmaster**. CLI + MCP server. Runs **locally**, no API key. (Because it runs on your machine, it works for sites that block cloud scrapers like Meetup/Ticketmaster.)
+Import structured event data — **name, date, location, cover image** — from **Luma, Eventbrite, Partiful, Meetup, and Ticketmaster**. CLI + MCP server.
+
+**It runs on your machine, not in the cloud.** That is the whole trick: Meetup and Ticketmaster block datacentre IPs, so hosted scrapers get nothing back. A request from your laptop looks like a person, and works.
 
 Requires Node 18+ and a Knod API key.
 
@@ -16,12 +18,12 @@ export KNOD_API_KEY=knod_live_...
 
 ```bash
 # run without installing
-npx knod-events https://luma.com/breakpoint2026
+npx event-scraper https://luma.com/breakpoint2026
 
 # or install globally
-npm i -g knod-events
-knod-events https://lu.ma/sf --csv
-knod-events https://lu.ma/crypto --expand   # pull every event from a topic's series
+npm i -g event-scraper
+event-scraper https://lu.ma/sf --csv
+event-scraper https://lu.ma/crypto --expand   # pull every event from a topic's series
 ```
 
 Output is JSON by default (`--csv` for CSV). A single event link returns one object; a Luma topic/city page returns a list.
@@ -46,7 +48,7 @@ Exposes one tool, `import_event(url, expand?)`. Point your MCP client's command 
 ```json
 {
   "mcpServers": {
-    "knod-events": { "command": "npx", "args": ["-y", "knod-events-mcp"] }
+    "event-scraper": { "command": "npx", "args": ["-y", "event-scraper-mcp"] }
   }
 }
 ```

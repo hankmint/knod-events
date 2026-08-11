@@ -1,14 +1,26 @@
 {
   "name": "knod-events",
   "version": "0.2.0",
-  "description": "Import structured event data (name, date, location, cover image) from Luma, Eventbrite, Partiful, Meetup, Ticketmaster — CLI + MCP server. No API key.",
+  "description": "Import structured event data (name, date, location, cover image) from Luma, Eventbrite, Partiful, Meetup and Ticketmaster. Runs locally, so sites that block cloud scrapers still work. CLI + MCP server.",
   "type": "module",
   "bin": {
     "knod-events": "./src/cli.js",
     "knod-events-mcp": "./src/mcp-server.js"
   },
-  "files": ["src"],
-  "engines": { "node": ">=18" },
-  "keywords": ["luma", "eventbrite", "events", "scraper", "mcp", "cli", "ical"],
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "luma",
+    "eventbrite",
+    "events",
+    "scraper",
+    "mcp",
+    "cli",
+    "ical"
+  ],
   "license": "MIT"
 }
